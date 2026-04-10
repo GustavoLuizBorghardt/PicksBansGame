@@ -1,0 +1,28 @@
+-- Phase 2 template.
+-- Do NOT run this as-is on the current app.
+-- This is only a reminder of the next secure direction.
+
+-- Why not now:
+-- The current application writes to draft_rooms directly from the browser with a public key.
+-- If you enable RLS before moving to authenticated users and server-side validation,
+-- the current flow can stop working.
+
+-- Future direction:
+--
+-- 1. Enable Supabase Auth.
+-- 2. Store authenticated user ids for blue/red ownership.
+-- 3. Enable RLS on public.draft_rooms.
+-- 4. Expose only safe reads to the client.
+-- 5. Move create/join/pick/ban/reset/start/timeout logic to Edge Functions or RPC.
+--
+-- Example starting point only:
+--
+-- alter table public.draft_rooms enable row level security;
+--
+-- create policy "authenticated_can_read_room"
+-- on public.draft_rooms
+-- for select
+-- to authenticated
+-- using (true);
+--
+-- Real policies should be based on your final auth model, not on browser-provided ids.

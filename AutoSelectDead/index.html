@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Draft Arena</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-frame">
+    <aside id="blueActionBanner" class="edge-action-banner" aria-hidden="true">PICK</aside>
+
+    <div class="page-shell">
+      <section class="room-toolbar">
+        <div class="room-toolbar-main">
+          <div class="room-actions">
+            <button id="createRoomButton" type="button">Criar sala</button>
+            <button id="openJoinRoomButton" type="button">Entrar sala</button>
+            <button id="startDraftButton" type="button">Iniciar</button>
+            <button id="resetDraftButton" type="button">Resetar</button>
+          </div>
+        </div>
+
+        <div class="room-toolbar-meta">
+          <p id="roomStatus" class="room-status">Modo local. Crie ou entre em uma sala para jogar em dupla.</p>
+          <div id="turnTimer" class="turn-timer" aria-live="polite">
+            <span id="turnTimerValue" class="turn-timer-value">30</span>
+          </div>
+        </div>
+      </section>
+
+      <main class="layout">
+        <section class="draft-layout">
+        <article class="team-panel draft-side blue-team">
+          <div class="team-heading">
+            <p id="blueTeamName" class="team-tag">Arquimãe</p>
+          </div>
+
+          <div class="slot-section slot-section-bans">
+            <div class="slot-section-header">
+              <h4>Bans</h4>
+            </div>
+            <ul id="blueBans" class="slot-list side-ban-list"></ul>
+          </div>
+
+          <div class="slot-section slot-section-picks">
+            <div class="slot-section-header">
+              <h4>Picks</h4>
+            </div>
+            <ul id="bluePicks" class="slot-list side-pick-list"></ul>
+          </div>
+        </article>
+
+        <section class="pool-card">
+          <div class="pool-header">
+            <p class="section-label">MKS CUP</p>
+            <h2 id="currentStepLabel">Carregando...</h2>
+          </div>
+
+          <div id="championPool" class="champion-grid"></div>
+
+          <div class="room-badges room-badges-bottom">
+            <button id="leaveRoomButton" type="button" class="room-badge room-badge-button">Sair</button>
+            <span id="roleBadge" class="room-badge">Local</span>
+            <span class="room-badge room-badge-with-action">
+              <span>Sala: <strong id="roomCodeValue">-</strong></span>
+              <span class="room-inline-actions">
+                <button id="copyRoomCodeButton" type="button" class="room-inline-action">Copiar</button>
+                <button
+                  id="toggleRoomCodeButton"
+                  type="button"
+                  class="room-inline-action room-inline-action-eye"
+                  aria-label="Mostrar codigo da sala"
+                  aria-pressed="false"
+                  title="Mostrar codigo da sala"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path>
+                    <circle cx="12" cy="12" r="3.2"></circle>
+                  </svg>
+                </button>
+              </span>
+            </span>
+            <span class="room-badge room-badge-with-action">
+              <span>Espectador: <strong id="spectatorCodeValue">-</strong></span>
+              <span class="room-inline-actions">
+                <button id="copySpectatorCodeButton" type="button" class="room-inline-action">Copiar</button>
+                <button
+                  id="toggleSpectatorCodeButton"
+                  type="button"
+                  class="room-inline-action room-inline-action-eye"
+                  aria-label="Mostrar codigo de espectador"
+                  aria-pressed="false"
+                  title="Mostrar codigo de espectador"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path>
+                    <circle cx="12" cy="12" r="3.2"></circle>
+                  </svg>
+                </button>
+              </span>
+            </span>
+          </div>
+        </section>
+
+        <article class="team-panel draft-side red-team">
+          <div class="team-heading">
+            <p id="redTeamName" class="team-tag">Rei Oculto</p>
+          </div>
+
+          <div class="slot-section slot-section-bans">
+            <div class="slot-section-header">
+              <h4>Bans</h4>
+            </div>
+            <ul id="redBans" class="slot-list side-ban-list"></ul>
+          </div>
+
+          <div class="slot-section slot-section-picks">
+            <div class="slot-section-header">
+              <h4>Picks</h4>
+            </div>
+            <ul id="redPicks" class="slot-list side-pick-list"></ul>
+          </div>
+        </article>
+
+        </section>
+      </main>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay is-hidden" hidden>
+      <section id="createRoomModal" class="modal-card" aria-modal="true" role="dialog" aria-labelledby="createRoomTitle" hidden>
+        <div class="modal-header">
+          <div>
+            <p class="section-label">Criar Sala</p>
+            <h3 id="createRoomTitle">Defina os nomes dos times</h3>
+          </div>
+          <button id="closeCreateRoomModalButton" type="button" class="modal-close-button" aria-label="Fechar">X</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-input-group">
+            <label for="createBlueNameInput">Time azul</label>
+            <input id="createBlueNameInput" type="text" maxlength="24" placeholder="Arquimae">
+          </div>
+
+          <div class="modal-input-group">
+            <label for="createRedNameInput">Time vermelho</label>
+            <input id="createRedNameInput" type="text" maxlength="24" placeholder="Rei Oculto">
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelCreateRoomButton" type="button" class="modal-secondary-button">Cancelar</button>
+          <button id="confirmCreateRoomButton" type="button">Criar sala</button>
+        </div>
+      </section>
+
+      <section id="joinRoomModal" class="modal-card" aria-modal="true" role="dialog" aria-labelledby="joinRoomTitle" hidden>
+        <div class="modal-header">
+          <div>
+            <p class="section-label">Entrar Sala</p>
+            <h3 id="joinRoomTitle">Busque a sala e escolha seu lado</h3>
+          </div>
+          <button id="closeJoinRoomModalButton" type="button" class="modal-close-button" aria-label="Fechar">X</button>
+        </div>
+
+        <div class="modal-body">
+          <div class="modal-input-group">
+            <label for="joinRoomCodeInput">Codigo da sala</label>
+            <input id="joinRoomCodeInput" type="text" maxlength="12" placeholder="Codigo da sala">
+          </div>
+
+          <div class="modal-input-group">
+            <label for="joinSpectatorCodeInput">Codigo de espectador</label>
+            <input id="joinSpectatorCodeInput" type="text" maxlength="16" placeholder="Somente para espectar">
+          </div>
+
+          <div class="modal-inline-actions">
+            <button id="lookupRoomButton" type="button">Buscar sala</button>
+            <p id="joinRoomLookupStatus" class="modal-help-text">Informe o codigo da sala para carregar os times.</p>
+          </div>
+
+          <div id="joinRoomOptions" class="join-room-options" hidden>
+            <button id="joinBlueRoomButton" type="button" class="join-role-button">
+              <span class="join-role-label">Entrar como</span>
+              <strong id="joinBlueRoomLabel">Arquimae</strong>
+            </button>
+            <button id="joinRedRoomButton" type="button" class="join-role-button">
+              <span class="join-role-label">Entrar como</span>
+              <strong id="joinRedRoomLabel">Rei Oculto</strong>
+            </button>
+            <button id="joinSpectatorRoomButton" type="button" class="join-role-button">
+              <span class="join-role-label">Entrar como</span>
+              <strong>Espectador</strong>
+            </button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelJoinRoomButton" type="button" class="modal-secondary-button">Cancelar</button>
+        </div>
+      </section>
+    </div>
+
+    <aside id="redActionBanner" class="edge-action-banner" aria-hidden="true">PICK</aside>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
